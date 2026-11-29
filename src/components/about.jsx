@@ -39,6 +39,7 @@ const iconMap = {
   "GitLab": FaGitlab,
   "Postman": FaPaperPlane,
   "Indonesia (native)": FaLanguage,
+  "Inggris (menengah)": FaLanguage,
 };
 
 export default function About() {
