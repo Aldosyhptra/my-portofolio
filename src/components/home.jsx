@@ -24,7 +24,7 @@ export default function Home() {
               Hi, saya <span className="bg-gradient-to-r from-accent-400 to-accent-600 bg-clip-text text-transparent">{profile.name}</span>
             </h1>
             <p className="text-base md:text-lg text-zinc-300 max-w-2xl">
-              {profile.role} dengan fokus membangun aplikasi web yang rapi dan nyaman dipakai, terbiasa menutup alur dari antarmuka sampai back-end Laravel dan Flask.
+              {profile.role} yang membangun aplikasi web yang rapi dan nyaman dipakai, mulai dari front-end sampai back-end Laravel dan Flask.
             </p>
             <p className="text-sm md:text-base text-zinc-400 mt-2 max-w-2xl">
               Fresh graduate Sistem Informasi · tertarik pada integrasi AI.
