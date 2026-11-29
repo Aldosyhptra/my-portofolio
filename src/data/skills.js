@@ -11,7 +11,7 @@ export const coreStack = [
 
 export const skillGroups = [
   { label: "Front-End", items: ["HTML", "CSS", "JavaScript", "Tailwind CSS", "Bootstrap", "Laravel Blade", "Jinja", "Responsive Web Design"] },
-  { label: "Front-End (Familiar)", items: ["React (Vite)", "Vue.js", "Next.js (App Router)", "TypeScript"] },
+  { label: "Front-End (Sedang Diperdalam)", items: ["React (Vite)", "Vue.js", "Next.js (App Router)", "TypeScript"] },
   { label: "Back-End", items: ["Laravel (PHP)", "Flask (Python)", "REST API", "Web Scraping"] },
   { label: "Database", items: ["MySQL", "MongoDB", "PostgreSQL"] },
   { label: "AI dan Riset", items: ["OpenAI API Integration", "Prompt Engineering", "Python", "Hugging Face Transformers", "scikit-learn", "n8n Workflow Automation"] },
