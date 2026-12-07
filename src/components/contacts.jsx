@@ -1,173 +1,226 @@
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
+import { motion } from 'framer-motion';
 import { profile } from '../data/profile.js';
-import { FaGithub, FaWhatsapp, FaLinkedin, FaInstagram } from 'react-icons/fa';
-import { SiGmail } from "react-icons/si";
-import SectionHeader from "./section-header.jsx";
+import { sectionStagger, itemIn } from '../lib/motion.js';
+
+// Kontak (docs/T07-kontak.md): section cobalt, empat pill sosial di kiri, form di kanan.
+// Formspree yang sudah terpasang + honeypot; validasi klien: pola email & pesan ≥ 10 karakter.
+const viewport = { once: true, amount: 0.15 };
+const FORMSPREE = 'https://formspree.io/f/mdkzrwke';
+
+const socials = [
+  { label: 'GITHUB', href: `https://github.com/${profile.github}` },
+  { label: 'LINKEDIN', href: profile.linkedin },
+  { label: 'INSTAGRAM', href: `https://www.instagram.com/${profile.instagram}` },
+  { label: 'WHATSAPP', href: `https://wa.me/${profile.phone}` },
+];
+
+// Strip piksel 20 kotak 8 px bergantian kuning/cobalt tua.
+const strip = Array.from({ length: 20 }, (_, i) => (i % 2 === 0 ? 'bg-lemon' : 'bg-deep'));
 
 export default function Contact() {
-  const [showModal, setShowModal] = useState(false);
-  const [sending, setSending] = useState(false);
-  const [error, setError] = useState("");
-
-  // Tutup modal dengan tombol Escape
-  useEffect(() => {
-    if (!showModal) return;
-    const onKey = (e) => e.key === "Escape" && setShowModal(false);
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [showModal]);
+  const [status, setStatus] = useState('idle'); // idle | sending | success | error
+  const [error, setError] = useState('');
 
   const handleSubmit = async (e) => {
     e.preventDefault();
     const form = e.target;
     const data = new FormData(form);
+    const email = String(data.get('email') || '').trim();
+    const message = String(data.get('message') || '').trim();
 
-    setSending(true);
-    setError("");
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
+      setStatus('error');
+      setError('Format email belum benar, contoh: nama@domain.com.');
+      return;
+    }
+    if (message.length < 10) {
+      setStatus('error');
+      setError('Pesan minimal 10 karakter agar saya paham konteksnya.');
+      return;
+    }
+
+    setStatus('sending');
+    setError('');
     try {
-      const res = await fetch("https://formspree.io/f/mdkzrwke", {
-        method: "POST",
+      const res = await fetch(FORMSPREE, {
+        method: 'POST',
         body: data,
-        headers: {
-          Accept: "application/json",
-        },
+        headers: { Accept: 'application/json' },
       });
-
       if (res.ok) {
         form.reset();
-        setShowModal(true);
+        setStatus('success');
       } else {
-        setError("Terjadi kesalahan saat mengirim. Silakan coba lagi.");
+        setStatus('error');
+        setError('Pesan gagal terkirim. Coba lagi atau hubungi lewat WhatsApp.');
       }
     } catch {
-      setError("Gagal terhubung. Periksa koneksi atau hubungi lewat WhatsApp.");
-    } finally {
-      setSending(false);
+      setStatus('error');
+      setError('Gagal terhubung. Periksa koneksi atau hubungi lewat WhatsApp.');
     }
   };
 
+  const inputClass =
+    'h-[52px] w-full rounded-md border border-hair bg-white px-4 text-[14px] text-ink placeholder:text-muted/70 focus:border-cobalt focus:outline-none focus-visible:ring-2 focus-visible:ring-lemon';
+
   return (
-    <section
+    <motion.section
       id="contact"
-      className="bg-gradient-to-b to-zinc-900 px-10 md:px-0 mt-10 mb-0 text-start flex flex-col md:flex-row items-center justify-center w-full h-full mx-auto overflow-hidden"
+      className="bg-cobalt"
+      variants={sectionStagger}
+      initial="hidden"
+      whileInView="show"
+      viewport={viewport}
     >
-      <div className="p-8 max-w-xl mx-auto">
-        <SectionHeader num="05" title="Hubungi Saya" />
-
-        <form onSubmit={handleSubmit} className="space-y-4">
-          {/* Honeypot Formspree — spam terisi otomatis dibuang; ganti dengan reCAPTCHA bila perlu */}
-          <input type="text" name="_gotcha" className="hidden" tabIndex={-1} autoComplete="off" aria-hidden="true" />
-          <input
-            type="email"
-            name="email"
-            placeholder="Email kamu"
-            aria-label="Email kamu"
-            required
-            className="w-full px-3 py-2 rounded-lg border border-white/20 bg-zinc-900 text-white placeholder-zinc-500 focus:outline-none focus:ring-2 focus:ring-accent-500/60 focus:border-accent-400"
-          />
-          <textarea
-            name="message"
-            placeholder="Pesanmu"
-            aria-label="Pesanmu"
-            required
-            className="w-full px-3 py-2 rounded-lg border border-white/20 bg-zinc-900 text-white placeholder-zinc-500 focus:outline-none focus:ring-2 focus:ring-accent-500/60 focus:border-accent-400"
-          ></textarea>
-          <button
-            type="submit"
-            disabled={sending}
-            className="bg-accent-600 text-white px-5 py-2 rounded-lg font-semibold hover:bg-accent-500 disabled:opacity-60 disabled:cursor-not-allowed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-400"
-          >
-            {sending ? "Mengirim\u2026" : "Kirim"}
-          </button>
-          {error && (
-            <p role="alert" className="text-sm text-red-300">
-              {error}
+      <div className="mx-auto w-full max-w-[1440px] px-6 pb-10 pt-16 md:px-10 lg:pb-12 lg:pt-16 xl:px-20">
+        <div className="grid gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,580px)] lg:gap-20">
+          {/* ===== Kiri: ajakan + sosial + identitas ===== */}
+          <motion.div variants={itemIn}>
+            <p className="flex items-center gap-3">
+              <span aria-hidden="true" className="h-2 w-2 shrink-0 bg-lemon" />
+              <span className="font-mono text-[11px] uppercase tracking-[0.12em] text-white">
+                <span className="text-white">05</span> / Kontak
+              </span>
             </p>
-          )}
-        </form>
 
-        {/* MODAL SUCCESS */}
-        {showModal && (
-          <div className="fixed z-50 inset-0" role="dialog" aria-modal="true" aria-labelledby="modal-judul">
-            {/* Backdrop */}
-            <div
-              className="absolute inset-0 bg-gray-500 opacity-75"
-              onClick={() => setShowModal(false)}
-              aria-hidden="true"
-            />
-            <div className="relative flex items-center justify-center min-h-full px-4">
-              <div className="inline-block bg-white rounded-lg px-4 pt-5 pb-4 text-left overflow-hidden shadow-xl transform transition-all sm:my-8 sm:align-middle sm:max-w-lg sm:w-full sm:p-6">
-                <div className="sm:flex sm:items-start">
-                  <div className="mx-auto flex-shrink-0 flex items-center justify-center h-12 w-12 rounded-full bg-green-100 sm:mx-0 sm:h-10 sm:w-10">
-                    <svg
-                      className="h-6 w-6 text-green-600"
-                      fill="none"
-                      stroke="currentColor"
-                      viewBox="0 0 24 24"
-                      >
-                      <path
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        strokeWidth={2}
-                        d="M5 13l4 4L19 7"
-                        />
-                    </svg>
-                  </div>
-                  <div className="mt-3 text-center sm:mt-0 sm:ml-4 sm:text-left">
-                    <h3 id="modal-judul" className="text-lg leading-6 font-medium text-gray-900">
-                      Pesan Terkirim!
-                    </h3>
-                    <div className="mt-2">
-                      <p className="text-sm leading-5 text-gray-500">
-                        Terima kasih telah menghubungi saya. Saya akan membalas secepatnya.
-                      </p>
-                    </div>
-                  </div>
-                </div>
-                <div className="mt-5 sm:mt-4 sm:flex sm:flex-row-reverse">
-                  <button
-                    onClick={() => setShowModal(false)}
-                    type="button"
-                    autoFocus
-                    className="inline-flex justify-center w-full rounded-md border border-transparent px-4 py-2 bg-green-600 text-base leading-6 font-medium text-white shadow-sm hover:bg-green-500 focus:outline-none transition sm:w-auto sm:text-sm"
-                    >
-                    Tutup
-                  </button>
-                </div>
+            <h2 className="mt-5 text-[34px] font-semibold leading-[1.08] tracking-[-0.02em] text-white sm:text-[40px] lg:text-[46px]">
+              Mari bikin
+              <span className="block text-lemon">sesuatu yang rapi.</span>
+            </h2>
+
+            <p className="mt-5 max-w-[520px] text-[15px] leading-[1.6] text-[#EFF3FE] sm:text-[16px]">
+              Terbuka untuk magang, freelance, dan kolaborasi proyek. Silakan hubungi lewat email
+              atau WhatsApp.
+            </p>
+
+            <div className="mt-7 flex flex-wrap gap-2.5">
+              {socials.map((s) => (
+                <a
+                  key={s.label}
+                  href={s.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex h-[44px] items-center rounded-full border border-[#8FA3E8] px-5 font-mono text-[11px] uppercase tracking-[0.1em] text-white transition-colors duration-200 hover:border-lemon hover:bg-white hover:text-cobalt focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lemon focus-visible:ring-offset-2 focus-visible:ring-offset-cobalt"
+                >
+                  {s.label}
+                </a>
+              ))}
+            </div>
+
+            <div className="mt-9 border-t border-white/25 pt-5">
+              <p className="font-mono text-[12px] font-bold uppercase tracking-[0.1em] text-white">
+                {profile.name}
+              </p>
+              <p className="mt-1 text-[13px] text-[#EFF3FE]">Junior Web Developer — Yogyakarta, Indonesia</p>
+              <a
+                href={`mailto:${profile.email}`}
+                className="mt-2 block w-fit font-mono text-[11px] tracking-[0.02em] text-white underline decoration-white/40 underline-offset-4 transition-colors duration-200 hover:decoration-lemon focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lemon focus-visible:ring-offset-2 focus-visible:ring-offset-cobalt"
+              >
+                {profile.email}
+              </a>
+              <a
+                href="https://aldo-portfolio-seven.vercel.app/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-1 block w-fit font-mono text-[11px] tracking-[0.02em] text-[#EFF3FE] transition-colors duration-200 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lemon focus-visible:ring-offset-2 focus-visible:ring-offset-cobalt"
+              >
+                aldo-portfolio-seven.vercel.app
+              </a>
+            </div>
+          </motion.div>
+
+          {/* ===== Kanan: form ===== */}
+          <motion.div variants={itemIn}>
+            <form onSubmit={handleSubmit} noValidate className="flex flex-col gap-4">
+              {/* Honeypot Formspree — robot mengisi, manusia tidak melihatnya */}
+              <input
+                type="text"
+                name="_gotcha"
+                tabIndex={-1}
+                autoComplete="off"
+                aria-hidden="true"
+                className="hidden"
+              />
+
+              <div>
+                <label
+                  htmlFor="nama"
+                  className="mb-1.5 block font-mono text-[10px] uppercase tracking-[0.1em] text-white"
+                >
+                  Nama
+                </label>
+                <input id="nama" name="nama" type="text" required className={inputClass} placeholder="Nama kamu" />
               </div>
-            </div>
-          </div>
-        )}
 
-        {/* Social Links — sementara tidak fixed agar tidak menimpa hero;
-            diganti pill sosial di T07 (docs/T07-kontak.md). */}
-        <aside className="relative p-2 md:p-4 flex flex-col items-center justify-center gap-3 md:gap-0">
-          <p className="md:rotate-90 md:mb-10 md:ml-1 ml-0 -mb-5 text-gray-500 dark:text-gray-400 cursor-default select-none">
-            Media Sosial
-          </p>
-          <div className="flex flex-row md:flex-col items-center gap-2 md:gap-0">
-            <div className="h-px w-12 hidden md:block md:w-px md:h-12 bg-gray-300"></div>
-            <div className="flex flex-row md:flex-col items-center gap-2 my-5">
-              <a href={`https://github.com/${profile.github}`} target="_blank" rel="noopener noreferrer" aria-label="GitHub">
-                <FaGithub aria-hidden="true" className="text-3xl text-zinc-500 hover:text-accent-300 transition-all" />
-              </a>
-              <a href={`https://wa.me/${profile.phone}`} target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">
-                <FaWhatsapp aria-hidden="true" className="text-3xl text-zinc-500 hover:text-accent-300 transition-all" />
-              </a>
-              <a href={`https://www.instagram.com/${profile.instagram}`} target="_blank" rel="noopener noreferrer" aria-label="Instagram">
-                <FaInstagram aria-hidden="true" className="text-3xl text-zinc-500 hover:text-accent-300 transition-all" />
-              </a>
-              <a href={profile.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
-                <FaLinkedin aria-hidden="true" className="text-3xl text-zinc-500 hover:text-accent-300 transition-all" />
-              </a>
-              <a href={`https://mail.google.com/mail/?view=cm&to=${profile.email}`} target="_blank" rel="noopener noreferrer" aria-label="Email">
-                <SiGmail aria-hidden="true" className="text-3xl text-zinc-500 hover:text-accent-300 transition-all" />
-              </a>
+              <div>
+                <label
+                  htmlFor="email"
+                  className="mb-1.5 block font-mono text-[10px] uppercase tracking-[0.1em] text-white"
+                >
+                  Email
+                </label>
+                <input
+                  id="email"
+                  name="email"
+                  type="email"
+                  required
+                  className={inputClass}
+                  placeholder="nama@domain.com"
+                />
+              </div>
+
+              <div>
+                <label
+                  htmlFor="pesan"
+                  className="mb-1.5 block font-mono text-[10px] uppercase tracking-[0.1em] text-white"
+                >
+                  Pesan
+                </label>
+                <textarea
+                  id="pesan"
+                  name="message"
+                  rows={5}
+                  required
+                  className="min-h-[150px] w-full resize-y rounded-md border border-hair bg-white px-4 py-3 text-[14px] text-ink placeholder:text-muted/70 focus:border-cobalt focus:outline-none focus-visible:ring-2 focus-visible:ring-lemon"
+                  placeholder="Ceritakan singkat proyek atau posisi yang kamu tawarkan."
+                />
+              </div>
+
+              <button
+                type="submit"
+                disabled={status === 'sending'}
+                className="mt-1 inline-flex h-[52px] items-center justify-center gap-2 rounded-full bg-lemon font-mono text-[11px] font-bold uppercase tracking-[0.1em] text-ink transition-colors duration-200 hover:bg-[#ffdf3d] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-cobalt disabled:cursor-not-allowed disabled:opacity-70"
+              >
+                {status === 'sending' ? 'Mengirim…' : 'Kirim pesan'}
+                <span aria-hidden="true">▸</span>
+              </button>
+
+              {/* Status kirim — dibacakan pembaca layar */}
+              <p aria-live="polite" className="min-h-[20px] font-mono text-[11px] leading-relaxed">
+                {status === 'success' && (
+                  <span className="text-white">Pesan terkirim. Terima kasih, saya balas secepatnya.</span>
+                )}
+                {status === 'error' && <span className="text-white">{error}</span>}
+              </p>
+            </form>
+
+            {/* Strip piksel */}
+            <div aria-hidden="true" className="mt-[30px] flex gap-[6px]">
+              {strip.map((c, i) => (
+                <span key={i} className={`h-2 w-2 ${c}`} />
+              ))}
             </div>
-            <div className="h-px w-12 hidden md:block md:w-px md:h-12 bg-gray-300"></div>
-          </div>
-        </aside>
+          </motion.div>
+        </div>
+
+        <motion.p
+          variants={itemIn}
+          className="mt-12 border-t border-white/25 pt-5 font-mono text-[10px] uppercase tracking-[0.1em] text-white"
+        >
+          © 2026 {profile.name} · Blueprint × Pixel
+        </motion.p>
       </div>
-    </section>
+    </motion.section>
   );
 }
