@@ -19,9 +19,9 @@ export default function Home() {
   return (
     <section
       id="home"
-      className="relative flex h-[calc(100svh-4rem)] flex-col overflow-hidden bg-white md:h-[calc(100svh-72px)]"
+      className="relative flex h-screen flex-col overflow-hidden bg-white"
     >
-      <div className="mx-auto flex w-full max-w-[1440px] flex-1 flex-col gap-7 px-6 pb-6 pt-8 md:px-10 lg:grid lg:min-h-0 lg:grid-cols-[minmax(0,1fr)_minmax(0,46%)] lg:items-stretch lg:gap-16 lg:px-20 lg:pb-8 lg:pt-10">
+      <div className="mx-auto flex w-full min-h-0 max-w-[1440px] flex-1 flex-col gap-5 px-6 pb-20 pt-6 md:gap-7 md:px-10 md:pb-24 md:pt-8 lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(0,46%)] lg:items-stretch lg:gap-16 lg:px-20 lg:pb-24 lg:pt-10">
         {/* ===== Kolom kiri: kutipan + CTA ===== */}
         <div className="hero-in-left relative z-10 flex flex-col justify-center">
           <p className="flex items-center gap-3">
@@ -31,7 +31,7 @@ export default function Home() {
             </span>
           </p>
 
-          <h1 className="mt-5 font-semibold tracking-[-0.025em] text-[38px] leading-[1.06] sm:text-[52px] lg:mt-6 xl:text-[68px]">
+          <h1 className="mt-4 font-semibold tracking-[-0.025em] text-[34px] leading-[1.05] sm:mt-5 sm:text-[52px] lg:mt-6 xl:text-[68px]">
             <span className="block text-ink">Kesederhanaan</span>
             <span className="block text-cobalt">
               itu tidak biasa
@@ -40,36 +40,40 @@ export default function Home() {
             </span>
           </h1>
 
-          <p className="mt-5 max-w-[560px] text-[15px] leading-[1.6] text-muted sm:text-[16px] xl:text-[17px]">
+          <p className="mt-4 max-w-[560px] text-[14px] leading-[1.55] text-muted sm:mt-5 sm:text-[16px] sm:leading-[1.6] xl:text-[17px]">
             Junior web developer asal Yogyakarta — fresh graduate S1 Sistem Informasi UNJAYA
             (IPK 3.88). Fokus front-end, REST API, dan integrasi AI.
           </p>
 
-          <div className="hero-in-up mt-7 flex flex-wrap items-center gap-3 sm:gap-4">
+          <div className="hero-in-up mt-5 flex flex-wrap items-center gap-3 sm:mt-7 sm:gap-4">
             <a
               href="/file/CV_Aldo_Syahputra.pdf"
               download
-              className="inline-flex h-[48px] items-center gap-2 rounded-full bg-cobalt px-6 text-[12px] font-bold uppercase tracking-[0.06em] text-white transition-colors duration-200 hover:bg-deep focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cobalt focus-visible:ring-offset-2 lg:h-[52px] lg:px-7"
+              className="inline-flex h-[44px] items-center gap-2 rounded-full bg-cobalt px-6 text-[12px] font-bold uppercase tracking-[0.06em] text-white transition-colors duration-200 hover:bg-deep focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cobalt focus-visible:ring-offset-2 lg:h-[52px] lg:px-7"
             >
               Unduh CV
               <span aria-hidden="true" className="text-[14px] leading-none">▸</span>
             </a>
             <a
               href="#contact"
-              className="inline-flex h-[48px] items-center rounded-full border-[1.5px] border-ink px-6 text-[12px] font-bold uppercase tracking-[0.06em] text-ink transition-colors duration-200 hover:bg-ink hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-2 lg:h-[52px] lg:px-7"
+              className="inline-flex h-[44px] items-center rounded-full border-[1.5px] border-ink px-6 text-[12px] font-bold uppercase tracking-[0.06em] text-ink transition-colors duration-200 hover:bg-ink hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-2 lg:h-[52px] lg:px-7"
             >
               Hubungi Saya
             </a>
           </div>
 
-          <p className="mt-6 font-mono text-[10px] uppercase leading-relaxed tracking-[0.1em] text-muted lg:mt-8">
+          <p className="mt-5 font-mono text-[10px] uppercase leading-relaxed tracking-[0.1em] text-muted sm:mt-6 lg:mt-8">
             Yogyakarta, ID · SI UNJAYA 2026 · Terbuka magang
+          </p>
+
+          <p className="mt-6 hidden font-mono text-[10px] uppercase tracking-[0.1em] text-muted lg:block">
+            Scroll ↓
           </p>
         </div>
 
         {/* ===== Kolom kanan: panel foto dengan corner bracket ===== */}
         <div className="hero-in-right relative flex min-h-0 flex-col justify-center">
-          <div className="relative min-h-[168px] flex-1 bg-tint p-3">
+          <div className="relative min-h-[140px] flex-1 overflow-hidden bg-tint p-3">
             {/* Empat bracket sudut */}
             <span aria-hidden="true" className="absolute left-0 top-0 h-[30px] w-[30px] border-l-[3px] border-t-[3px] border-cobalt" />
             <span aria-hidden="true" className="absolute right-0 top-0 h-[30px] w-[30px] border-r-[3px] border-t-[3px] border-cobalt" />
@@ -95,9 +99,6 @@ export default function Home() {
       {/* Tanda "+" dekoratif + petunjuk scroll (absolute, tidak memakan tinggi) */}
       <Crosshair className="left-[46%] top-[104px]" />
       <Crosshair className="bottom-[52px] left-8" />
-      <p className="pointer-events-none absolute bottom-5 left-6 hidden font-mono text-[10px] uppercase tracking-[0.1em] text-muted md:left-10 lg:block lg:left-20">
-        Scroll ↓
-      </p>
     </section>
   );
 }
