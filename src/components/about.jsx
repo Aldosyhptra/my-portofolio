@@ -1,4 +1,6 @@
+import { motion } from 'framer-motion';
 import { coreStack, skillGroups } from '../data/skills.js';
+import { sectionStagger, groupStagger, itemIn } from '../lib/motion.js';
 
 // Tentang + stack (docs/T03-tentang-skills.md).
 // Grup "Front-End (Sedang Diperdalam)" digabung ke Front-End sesuai desain final,
@@ -25,9 +27,13 @@ const groups = (() => {
   }));
 })();
 
+// Motion: section fade+y (1 lapis) → kolom/kartu/kelompok stagger (2 lapis) → pill tanpa animasi
+// sendiri (33 item; hanya hover) supaya tidak ramai.
+const viewport = { once: true, amount: 0.15 };
+
 function Pill({ children }) {
   return (
-    <span className="inline-flex h-[26px] items-center justify-center rounded-full bg-tint px-2.5 text-center font-mono text-[10px] font-semibold leading-none text-cobalt">
+    <span className="inline-flex h-[26px] items-center justify-center rounded-full bg-tint px-2.5 text-center font-mono text-[10px] font-semibold leading-none text-cobalt transition-colors duration-200 hover:bg-soft hover:text-deep">
       {children}
     </span>
   );
@@ -35,11 +41,18 @@ function Pill({ children }) {
 
 export default function About() {
   return (
-    <section id="about" className="bg-white">
+    <motion.section
+      id="about"
+      className="bg-white"
+      variants={sectionStagger}
+      initial="hidden"
+      whileInView="show"
+      viewport={viewport}
+    >
       <div className="mx-auto w-full max-w-[1440px] px-6 py-16 md:px-10 lg:py-20 xl:px-20">
         <div className="grid gap-12 lg:grid-cols-[minmax(0,540px)_minmax(0,1fr)] lg:gap-20">
           {/* ===== Kiri: narasi + pendidikan ===== */}
-          <div>
+          <motion.div variants={itemIn}>
             <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-muted">
               <span className="text-cobalt">01</span> / Tentang
             </p>
@@ -72,29 +85,34 @@ export default function About() {
               <p>▸ Yogyakarta, Indonesia · Sarjana SI 2026</p>
               <p className="text-cobalt">▸ Terbuka magang / posisi junior</p>
             </div>
-          </div>
+          </motion.div>
 
           {/* ===== Kanan: stack utama + kelompok skill ===== */}
-          <div>
+          <motion.div variants={itemIn}>
             <p className="font-mono text-[10px] uppercase tracking-[0.12em] text-muted">Stack utama</p>
-            <div className="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-2">
+            <motion.div variants={groupStagger} className="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-2">
               {coreStack.map(({ item, evidence }) => (
-                <div
+                <motion.div
                   key={item}
-                  className="flex h-[64px] flex-col justify-center rounded-md bg-tint px-4 transition-colors duration-200 hover:bg-soft/40"
+                  variants={itemIn}
+                  // Tailwind 4 memakai properti `translate`, jadi hover aman dari animasi framer (transform/opacity).
+                  className="flex h-[64px] flex-col justify-center rounded-md bg-tint px-4 transition-[translate,background-color] duration-200 hover:-translate-y-[3px] hover:bg-soft/40"
                 >
                   <p className="font-mono text-[11px] font-semibold leading-none text-ink">{item}</p>
                   <p className="mt-1.5 truncate text-[10px] leading-none text-muted">{evidence}</p>
-                </div>
+                </motion.div>
               ))}
-            </div>
+            </motion.div>
 
             <p className="mt-8 font-mono text-[10px] uppercase tracking-[0.12em] text-muted">
               Kelompok skill
             </p>
-            <div className="mt-3 grid gap-x-8 gap-y-5 sm:grid-cols-2 xl:grid-cols-3">
+            <motion.div
+              variants={groupStagger}
+              className="mt-3 grid gap-x-8 gap-y-5 sm:grid-cols-2 xl:grid-cols-3"
+            >
               {groups.map((group) => (
-                <div key={group.label}>
+                <motion.div key={group.label} variants={itemIn}>
                   <p className="font-mono text-[10px] uppercase tracking-[0.1em] text-ink">
                     {group.label}
                   </p>
@@ -103,12 +121,12 @@ export default function About() {
                       <Pill key={item}>{item}</Pill>
                     ))}
                   </div>
-                </div>
+                </motion.div>
               ))}
-            </div>
-          </div>
+            </motion.div>
+          </motion.div>
         </div>
       </div>
-    </section>
+    </motion.section>
   );
 }
