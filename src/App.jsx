@@ -55,10 +55,10 @@ function App() {
       <Navbar />
       <main>
       <Home />
-      {/* Sementara: section yang belum dikerjakan (T03–T07) tetap berlatar gelap
+      <About />
+      {/* Sementara: section yang belum dikerjakan (T04–T07) tetap berlatar gelap
           sampai masing-masing ticket menggantinya dengan versi terang. */}
       <div className="bg-zinc-950 text-zinc-200">
-      <About />
       <Experience />
       <Achievements />
       <Projects />
