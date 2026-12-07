@@ -13,18 +13,19 @@ function Crosshair({ className = "" }) {
 export default function Home() {
   return (
     <section id="home" className="relative flex h-screen flex-col overflow-hidden bg-white">
-      <div className="mx-auto flex w-full min-h-0 max-w-[1440px] flex-1 flex-col gap-6 px-6 pb-20 pt-4 md:px-10 md:pb-10 md:pt-[88px] lg:flex-row lg:items-stretch lg:gap-16 lg:px-20 lg:pb-10 lg:pt-[88px] xl:px-20">
+      {/* pt 88 px di md+ = ruang navbar fixed 72 px + 16 px napas */}
+      <div className="mx-auto grid w-full min-h-0 max-w-[1440px] flex-1 grid-rows-[auto_minmax(0,1fr)] gap-6 px-5 pb-[76px] pt-4 sm:px-6 md:gap-8 md:px-8 md:pb-10 md:pt-[88px] lg:grid-cols-[minmax(0,1fr)_minmax(0,44%)] lg:grid-rows-1 lg:items-stretch lg:gap-14 lg:px-14 lg:pt-[88px] xl:gap-20 xl:px-20">
         {/* ===== Kolom kiri: kutipan + CTA ===== */}
-        <div className="hero-in-left relative z-10 flex">
+        <div className="hero-in-left relative z-10 flex min-h-0 flex-col justify-center gap-5 lg:justify-between lg:gap-0">
           <div>
-            <p className="flex items-center gap-3">
+            <p className="flex items-center gap-2.5">
               <span aria-hidden="true" className="h-2 w-2 shrink-0 bg-lemon" />
               <span className="font-mono text-[10px] uppercase leading-relaxed tracking-[0.12em] text-muted sm:text-[11px]">
                 Terbuka untuk magang — Junior Web Developer
               </span>
             </p>
 
-            <h1 className="mt-3 font-semibold tracking-[-0.025em] text-[34px] leading-[1.05] sm:mt-4 sm:text-[52px] lg:mt-4 xl:text-[68px]">
+            <h1 className="mt-3 font-semibold tracking-[-0.025em] text-[32px] leading-[1.05] sm:mt-4 sm:text-[44px] md:text-[50px] lg:mt-4 lg:text-[54px] xl:text-[68px]">
               <span className="block text-ink">Kesederhanaan</span>
               <span className="block text-cobalt">
                 itu tidak biasa
@@ -34,13 +35,13 @@ export default function Home() {
             </h1>
           </div>
 
-          <div>
-            <p className="max-w-[560px] text-[14px] leading-[1.55] text-muted sm:text-[16px] sm:leading-[1.6] xl:text-[17px]">
-              Junior web developer asal Yogyakarta — fresh graduate S1 Sistem Informasi UNJAYA
-              (IPK 3.88). Fokus front-end, REST API, dan integrasi AI.
-            </p>
+          <p className="max-w-[560px] text-[14px] leading-[1.55] text-muted sm:text-[15px] sm:leading-[1.6] xl:text-[17px]">
+            Junior web developer asal Yogyakarta — fresh graduate S1 Sistem Informasi UNJAYA
+            (IPK 3.88). Fokus front-end, REST API, dan integrasi AI.
+          </p>
 
-            <div className="hero-in-up mt-4 flex flex-wrap items-center gap-3 sm:mt-6 sm:gap-4">
+          <div>
+            <div className="hero-in-up flex flex-wrap items-center gap-3 sm:gap-4">
               <a
                 href="/file/CV_Aldo_Syahputra.pdf"
                 download
@@ -68,8 +69,8 @@ export default function Home() {
         </div>
 
         {/* ===== Kolom kanan: panel foto dengan corner bracket ===== */}
-        <div className="hero-in-right relative flex min-h-0 flex-col items-center justify-center lg:w-[46%] lg:flex-none">
-          <div className="relative min-h-[140px] w-full flex-1 overflow-hidden bg-tint p-3 md:aspect-[4/5] md:max-h-[360px] md:max-w-[288px] lg:max-h-[520px] lg:max-w-[416px] md:flex-none md:self-center">
+        <div className="hero-in-right relative flex min-h-0 flex-col items-center justify-center lg:w-full lg:items-center">
+          <div className="relative min-h-[110px] w-full flex-1 overflow-hidden bg-tint p-2.5 sm:max-w-[320px] md:aspect-[4/5] md:max-h-[440px] md:max-w-[352px] md:flex-1 md:p-3 lg:max-h-[560px] lg:max-w-[416px] lg:flex-none">
             {/* Empat bracket sudut */}
             <span aria-hidden="true" className="absolute left-0 top-0 h-[30px] w-[30px] border-l-[3px] border-t-[3px] border-cobalt" />
             <span aria-hidden="true" className="absolute right-0 top-0 h-[30px] w-[30px] border-r-[3px] border-t-[3px] border-cobalt" />
@@ -79,7 +80,7 @@ export default function Home() {
             <img
               src="/img/gambaraldo.webp"
               alt={`Potret ${profile.name}`}
-              className="h-full w-full object-cover object-center"
+              className="h-full w-full object-cover object-[center_20%]"
               loading="eager"
               fetchPriority="high"
               width="576"
@@ -93,7 +94,7 @@ export default function Home() {
       </div>
 
       {/* Tanda "+" dekoratif (absolute, tidak memakan tinggi) */}
-      <Crosshair className="left-[46%] top-[104px]" />
+      <Crosshair className="left-[44%] top-[104px]" />
       <Crosshair className="bottom-[52px] left-8" />
     </section>
   );
