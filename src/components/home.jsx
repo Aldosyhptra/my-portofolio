@@ -14,9 +14,9 @@ export default function Home() {
   return (
     <section id="home" className="relative flex h-screen flex-col overflow-hidden bg-white">
       {/* pt 88 px di md+ = ruang navbar fixed 72 px + 16 px napas */}
-      <div className="mx-auto grid w-full min-h-0 max-w-[1440px] flex-1 grid-rows-[auto_minmax(0,1fr)] gap-6 px-5 pb-[76px] pt-4 sm:px-6 md:gap-8 md:px-8 md:pb-10 md:pt-[88px] lg:grid-cols-[minmax(0,1fr)_minmax(0,44%)] lg:grid-rows-1 lg:items-stretch lg:gap-14 lg:px-14 lg:pt-[88px] xl:gap-20 xl:px-20">
+      <div className="mx-auto grid w-full min-h-0 max-w-[1440px] flex-1 grid-rows-[auto_minmax(0,1fr)] gap-6 px-5 pb-[76px] pt-4 sm:px-6 md:content-center md:grid-rows-[auto_auto] md:gap-8 md:px-8 md:pb-[88px] md:pt-[88px] lg:grid-cols-[minmax(0,1fr)_minmax(0,44%)] lg:grid-rows-1 lg:items-stretch lg:gap-14 lg:px-14 lg:pb-[88px] lg:pt-[88px] xl:gap-20 xl:px-20">
         {/* ===== Kolom kiri: kutipan + CTA ===== */}
-        <div className="hero-in-left relative z-10 flex min-h-0 flex-col justify-center gap-5 lg:justify-between lg:gap-0">
+        <div className="hero-in-left relative z-10 flex min-h-0 flex-col justify-center gap-5 sm:gap-6">
           <div>
             <p className="flex items-center gap-2.5">
               <span aria-hidden="true" className="h-2 w-2 shrink-0 bg-lemon" />
@@ -35,7 +35,7 @@ export default function Home() {
             </h1>
           </div>
 
-          <p className="max-w-[560px] text-[14px] leading-[1.55] text-muted sm:text-[15px] sm:leading-[1.6] xl:text-[17px]">
+          <p className="mt-1 max-w-[560px] text-[14px] leading-[1.55] text-muted sm:mt-2 sm:text-[15px] sm:leading-[1.6] xl:text-[17px]">
             Junior web developer asal Yogyakarta — fresh graduate S1 Sistem Informasi UNJAYA
             (IPK 3.88). Fokus front-end, REST API, dan integrasi AI.
           </p>
@@ -70,7 +70,7 @@ export default function Home() {
 
         {/* ===== Kolom kanan: panel foto dengan corner bracket ===== */}
         <div className="hero-in-right relative flex min-h-0 flex-col items-center justify-center lg:w-full lg:items-center">
-          <div className="relative min-h-[110px] w-full flex-1 overflow-hidden bg-tint p-2.5 sm:max-w-[320px] md:aspect-[4/5] md:max-h-[440px] md:max-w-[352px] md:flex-1 md:p-3 lg:max-h-[560px] lg:max-w-[416px] lg:flex-none">
+          <div className="relative min-h-[110px] w-full flex-1 overflow-hidden bg-tint p-2.5 sm:max-w-[320px] md:aspect-[4/5] md:max-h-[440px] md:max-w-[352px] md:flex-none md:p-3 lg:max-h-[560px] lg:max-w-[416px] lg:flex-none">
             {/* Empat bracket sudut */}
             <span aria-hidden="true" className="absolute left-0 top-0 h-[30px] w-[30px] border-l-[3px] border-t-[3px] border-cobalt" />
             <span aria-hidden="true" className="absolute right-0 top-0 h-[30px] w-[30px] border-r-[3px] border-t-[3px] border-cobalt" />
