@@ -1,6 +1,8 @@
 import { profile } from '../data/profile.js';
 
-// Hero dua kolom: kutipan di kiri, panel foto teknis di kanan (docs/T02-hero.md).
+// Hero dua kolom, tinggi = satu layar (docs/T02-hero.md).
+// Navbar 72 px (desktop) / bottom bar 4rem (mobile) dikurangi dari 100svh,
+// sehingga tampilan pertama di setiap perangkat selalu hero penuh.
 // Animasi masuk memakai CSS (.hero-in-*) supaya elemen LCP tampil sebelum React jalan.
 
 // Tanda "+" dekoratif (crosshair blueprint) — dua garis tipis bersilang.
@@ -15,10 +17,13 @@ function Crosshair({ className = '' }) {
 
 export default function Home() {
   return (
-    <section id="home" className="relative overflow-hidden bg-white">
-      {/* ===== Kolom kiri: kutipan + CTA ===== */}
-      <div className="mx-auto grid max-w-[1440px] items-start gap-12 px-6 pb-16 pt-14 md:px-10 lg:grid-cols-[minmax(0,1fr)_600px] lg:gap-16 lg:pb-8 lg:pt-16 xl:px-20">
-        <div className="hero-in-left relative z-10">
+    <section
+      id="home"
+      className="relative flex h-[calc(100svh-4rem)] flex-col overflow-hidden bg-white md:h-[calc(100svh-72px)]"
+    >
+      <div className="mx-auto flex w-full max-w-[1440px] flex-1 flex-col gap-7 px-6 pb-6 pt-8 md:px-10 lg:grid lg:min-h-0 lg:grid-cols-[minmax(0,1fr)_minmax(0,46%)] lg:items-stretch lg:gap-16 lg:px-20 lg:pb-8 lg:pt-10">
+        {/* ===== Kolom kiri: kutipan + CTA ===== */}
+        <div className="hero-in-left relative z-10 flex flex-col justify-center">
           <p className="flex items-center gap-3">
             <span aria-hidden="true" className="h-2 w-2 shrink-0 bg-lemon" />
             <span className="font-mono text-[10px] uppercase leading-relaxed tracking-[0.12em] text-muted sm:text-[11px]">
@@ -26,7 +31,7 @@ export default function Home() {
             </span>
           </p>
 
-          <h1 className="mt-7 font-semibold tracking-[-0.025em] text-[42px] leading-[1.06] sm:text-[56px] xl:text-[72px]">
+          <h1 className="mt-5 font-semibold tracking-[-0.025em] text-[38px] leading-[1.06] sm:text-[52px] lg:mt-6 xl:text-[68px]">
             <span className="block text-ink">Kesederhanaan</span>
             <span className="block text-cobalt">
               itu tidak biasa
@@ -35,37 +40,37 @@ export default function Home() {
             </span>
           </h1>
 
-          <p className="mt-7 max-w-[560px] text-[16px] leading-[1.6] text-muted xl:text-[18px]">
+          <p className="mt-5 max-w-[560px] text-[15px] leading-[1.6] text-muted sm:text-[16px] xl:text-[17px]">
             Junior web developer asal Yogyakarta — fresh graduate S1 Sistem Informasi UNJAYA
             (IPK 3.88). Fokus front-end, REST API, dan integrasi AI.
           </p>
 
-          <div className="hero-in-up mt-9 flex flex-wrap items-center gap-4">
+          <div className="hero-in-up mt-7 flex flex-wrap items-center gap-3 sm:gap-4">
             <a
               href="/file/CV_Aldo_Syahputra.pdf"
               download
-              className="inline-flex h-[52px] items-center gap-2 rounded-full bg-cobalt px-7 text-[12px] font-bold uppercase tracking-[0.06em] text-white transition-colors duration-200 hover:bg-deep focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cobalt focus-visible:ring-offset-2"
+              className="inline-flex h-[48px] items-center gap-2 rounded-full bg-cobalt px-6 text-[12px] font-bold uppercase tracking-[0.06em] text-white transition-colors duration-200 hover:bg-deep focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cobalt focus-visible:ring-offset-2 lg:h-[52px] lg:px-7"
             >
               Unduh CV
               <span aria-hidden="true" className="text-[14px] leading-none">▸</span>
             </a>
             <a
               href="#contact"
-              className="inline-flex h-[52px] items-center rounded-full border-[1.5px] border-ink px-7 text-[12px] font-bold uppercase tracking-[0.06em] text-ink transition-colors duration-200 hover:bg-ink hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-2"
+              className="inline-flex h-[48px] items-center rounded-full border-[1.5px] border-ink px-6 text-[12px] font-bold uppercase tracking-[0.06em] text-ink transition-colors duration-200 hover:bg-ink hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-2 lg:h-[52px] lg:px-7"
             >
               Hubungi Saya
             </a>
           </div>
 
-          <p className="mt-11 font-mono text-[10px] uppercase leading-relaxed tracking-[0.1em] text-muted">
+          <p className="mt-6 font-mono text-[10px] uppercase leading-relaxed tracking-[0.1em] text-muted lg:mt-8">
             Yogyakarta, ID · SI UNJAYA 2026 · Terbuka magang
           </p>
         </div>
 
         {/* ===== Kolom kanan: panel foto dengan corner bracket ===== */}
-        <div className="hero-in-right relative mx-auto w-full max-w-[600px] lg:mx-0 lg:justify-self-end">
-          <div className="relative h-[380px] bg-tint p-3 sm:h-[520px] lg:h-[600px]">
-            {/* Empat bracket sudut 30 px */}
+        <div className="hero-in-right relative flex min-h-0 flex-col justify-center">
+          <div className="relative min-h-[168px] flex-1 bg-tint p-3">
+            {/* Empat bracket sudut */}
             <span aria-hidden="true" className="absolute left-0 top-0 h-[30px] w-[30px] border-l-[3px] border-t-[3px] border-cobalt" />
             <span aria-hidden="true" className="absolute right-0 top-0 h-[30px] w-[30px] border-r-[3px] border-t-[3px] border-cobalt" />
             <span aria-hidden="true" className="absolute bottom-0 left-0 h-[30px] w-[30px] border-b-[3px] border-l-[3px] border-cobalt" />
@@ -81,18 +86,18 @@ export default function Home() {
               height="636"
             />
           </div>
-          <p className="mt-4 font-mono text-[10px] uppercase tracking-[0.1em] text-muted">
+          <p className="mt-3 shrink-0 font-mono text-[10px] uppercase tracking-[0.1em] text-muted">
             FIG. 01 — Potret, 2026
           </p>
         </div>
       </div>
 
-      {/* Tanda "+" dekoratif + petunjuk scroll */}
-      <Crosshair className="left-[46%] top-[118px]" />
-      <Crosshair className="bottom-[64px] left-8" />
-      <div className="mx-auto hidden max-w-[1440px] px-20 pb-6 lg:block">
-        <p className="font-mono text-[10px] uppercase tracking-[0.1em] text-muted">Scroll ↓</p>
-      </div>
+      {/* Tanda "+" dekoratif + petunjuk scroll (absolute, tidak memakan tinggi) */}
+      <Crosshair className="left-[46%] top-[104px]" />
+      <Crosshair className="bottom-[52px] left-8" />
+      <p className="pointer-events-none absolute bottom-5 left-6 hidden font-mono text-[10px] uppercase tracking-[0.1em] text-muted md:left-10 lg:block lg:left-20">
+        Scroll ↓
+      </p>
     </section>
   );
 }
