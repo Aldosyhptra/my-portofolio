@@ -6,7 +6,7 @@ const LINKS = [
   { id: "about", label: "TENTANG" },
   { id: "pengalaman", label: "PENGALAMAN" },
   { id: "pencapaian", label: "PENCAPAIAN" },
-  { id: "project", label: "PROYEK" },
+  { id: "proyek", label: "PROYEK" },
 ];
 
 // Bottom bar mobile: 5 item (pencapaian dilewati agar label tidak mepet di 360 px).
@@ -14,7 +14,7 @@ const MOBILE_LINKS = [
   { id: "home", label: "Beranda", icon: HiHome },
   { id: "about", label: "Tentang", icon: HiUser },
   { id: "pengalaman", label: "Kerja", icon: HiBriefcase },
-  { id: "project", label: "Proyek", icon: HiCode },
+  { id: "proyek", label: "Proyek", icon: HiCode },
   { id: "contact", label: "Kontak", icon: HiMail },
 ];
 

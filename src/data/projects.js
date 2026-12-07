@@ -6,7 +6,9 @@ export const projects = [
   {
     id: "manajemen-pengeluaran",
     title: "Manajemen Pengeluaran",
-    role: "Full-Stack Developer",
+    role: "Fullstack Developer",
+    period: "Okt 2026",
+    kind: "Pribadi",
     summary:
       "Pencatat pengeluaran dan kalori harian berbasis percakapan: basis data PostgreSQL dengan isolasi data per pengguna, otomasi n8n memakai Gemini API untuk mencatat transaksi dari pesan bahasa alami, di-deploy di Vercel dan Railway.",
     stack: ["Next.js", "TypeScript", "PostgreSQL", "n8n", "Gemini API", "Vercel"],
@@ -21,7 +23,9 @@ export const projects = [
   {
     id: "tlogo-putri",
     title: "Tlogo Putri",
-    role: "Back-End Developer",
+    role: "Backend Developer",
+    period: "Mar–Jun 2025",
+    kind: "PjBL",
     summary:
       "Pipeline Laravel: kata kunci → Google PSE → saring link yang sudah dipakai → ekstraksi teks → empat tahap OpenAI API (relevansi, tulis ulang, judul, kategori). Dikerjakan bersama tim; bagian saya pipeline back-end.",
     stack: ["Laravel", "PHP", "OpenAI API", "Google PSE"],
@@ -31,12 +35,14 @@ export const projects = [
     image: "img/proyek/tlogo-putri.webp",
     status: "selesai",
     featured: true,
-    order: 1,
+    order: 4,
   },
   {
     id: "indot5-detection",
     title: "Penelitian Deteksi Teks IndoT5",
     role: "Peneliti",
+    period: "Feb–Jul 2026",
+    kind: "Publikasi",
     summary:
       "Deteksi zero-shot abstrak ilmiah sintesis IndoT5 memakai mDeBERTa v3, terbit di Indonesian Journal of Data and Science (2026).",
     stack: ["Python", "Hugging Face", "scikit-learn"],
@@ -51,7 +57,9 @@ export const projects = [
   {
     id: "mountserv",
     title: "MountServ",
-    role: "Full-Stack",
+    role: "Fullstack Developer",
+    period: "Mar–Jun 2024",
+    kind: "PjBL",
     summary:
       "Aplikasi pemesanan guide, porter, dan penyewaan alat mendaki, Juara 1 Innovatect 2024.",
     stack: ["Flask", "Jinja", "Bootstrap"],
@@ -61,12 +69,14 @@ export const projects = [
     image: "img/proyek/mountserv.webp",
     status: "selesai",
     featured: true,
-    order: 3,
+    order: 8,
   },
   {
     id: "pengenalan-emosi",
     title: "Pengenalan Emosi (Emojiku)",
-    role: "Full-Stack",
+    role: "Fullstack Developer",
+    period: "Agu–Nov 2024",
+    kind: "PjBL",
     summary:
       "Aplikasi pembelajaran emosi berbasis flip card untuk anak disabilitas (PkM), 3 Surat Pencatatan Hak Cipta.",
     stack: ["Flask", "Jinja", "Bootstrap", "JavaScript"],
@@ -76,12 +86,14 @@ export const projects = [
     image: "img/proyek/pengenalan-emosi.webp",
     status: "selesai",
     featured: true,
-    order: 4,
+    order: 7,
   },
   {
     id: "nutrifood",
     title: "SearchEngineNutriFood",
-    role: "Front-End",
+    role: "Frontend Developer",
+    period: "Mar–Jun 2025",
+    kind: "PjBL",
     summary:
       "Mesin pencari informasi gizi berbasis kata kunci; antarmuka Vue.js dengan backend BM25 (Flask REST API).",
     stack: ["Vue.js", "Tailwind CSS", "Flask REST API"],
@@ -97,6 +109,8 @@ export const projects = [
     id: "csc-group",
     title: "CSC Group Website",
     role: "Front-End",
+    period: "2024–2025",
+    kind: "Klien CodeLens",
     summary:
       "Website profil bisnis CSC Group yang responsif, proyek klien yang dikerjakan bersama tim freelance CodeLens.",
     stack: ["Laravel Blade"],
@@ -112,6 +126,8 @@ export const projects = [
     id: "codelens-web",
     title: "codelens-web",
     role: "Front-End Developer",
+    period: "Sep 2026",
+    kind: "CodeLens",
     summary:
       "Website resmi perusahaan CodeLens dengan Next.js App Router, dilengkapi setup SEO.",
     stack: ["Next.js (App Router)", "TypeScript"],
@@ -121,12 +137,14 @@ export const projects = [
     image: "img/proyek/codelens-web.webp",
     status: null,
     featured: true,
-    order: 7,
+    order: 1,
   },
   {
     id: "portofolio",
     title: "Portofolio Ini",
     role: "Front-End",
+    period: "2026",
+    kind: "Pribadi",
     summary:
       "Situs portofolio ini sendiri, React dan Vite, menampilkan proyek terkurasi, di-deploy di Vercel.",
     stack: ["React", "Vite", "Vercel"],
@@ -136,7 +154,7 @@ export const projects = [
     image: "img/proyek/portofolio.webp",
     status: "selesai",
     featured: true,
-    order: 8,
+    order: 3,
   },
 
   // Proyek pendukung — tampil sebagai daftar ringkas "Proyek lainnya", bukan kartu bergambar.
