@@ -59,9 +59,9 @@ function App() {
       {/* Sementara: section yang belum dikerjakan (T04–T07) tetap berlatar gelap
           sampai masing-masing ticket menggantinya dengan versi terang. */}
       <Experience />
-      {/* Sementara: T05–T07 masih gelap sampai ticket-nya masing-masing. */}
-      <div className="bg-zinc-950 text-zinc-200">
       <Achievements />
+      {/* Sementara: T06–T07 masih gelap sampai ticket-nya masing-masing. */}
+      <div className="bg-zinc-950 text-zinc-200">
       <Projects />
       <Contact />
       </div>
