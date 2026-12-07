@@ -62,17 +62,17 @@ const Navbar = () => {
       {/* Desktop: bar penuh 72 px, latar putih, hairline bawah */}
       <header
         className={
-          "fixed inset-x-0 top-0 z-40 hidden md:block motion-safe:transition-all motion-safe:duration-300 " +
-          (floating ? "bg-transparent px-4 pt-3" : "border-b border-hair bg-white/95 px-0 pt-0 backdrop-blur")
+          "fixed inset-x-0 top-0 z-40 hidden border-b md:block motion-safe:transition-[background-color,border-color,padding] motion-safe:duration-300 " +
+          (floating ? "border-transparent bg-transparent px-4 pt-3" : "border-hair bg-white/95 px-0 pt-0 backdrop-blur")
         }
       >
         <nav
           aria-label="Navigasi utama"
           className={
-            "mx-auto flex items-center gap-10 motion-safe:transition-all motion-safe:duration-300 " +
+            "mx-auto flex items-center gap-10 border motion-safe:transition-all motion-safe:duration-300 " +
             (floating
-              ? "h-[60px] max-w-[1180px] rounded-full border border-hair bg-white/85 pl-5 pr-2 shadow-[0_12px_32px_-16px_rgba(14,27,63,0.35)] backdrop-blur-xl"
-              : "h-[72px] max-w-[1440px] px-10 xl:px-20")
+              ? "h-[60px] max-w-[1180px] rounded-full border-hair bg-white/85 pl-5 pr-2 shadow-[0_12px_32px_-16px_rgba(14,27,63,0.35)] backdrop-blur-xl"
+              : "h-[72px] max-w-[1440px] border-transparent px-10 xl:px-20")
           }
         >
           <a
@@ -116,10 +116,10 @@ const Navbar = () => {
       <nav
         aria-label="Navigasi bawah"
         className={
-          "fixed z-40 bg-white/95 backdrop-blur motion-safe:transition-all motion-safe:duration-300 md:hidden " +
+          "fixed z-40 border border-hair bg-white/95 backdrop-blur motion-safe:transition-all motion-safe:duration-300 md:hidden " +
           (floating
-            ? "inset-x-2 bottom-2 rounded-2xl border border-hair pb-[env(safe-area-inset-bottom)] shadow-[0_12px_32px_-16px_rgba(14,27,63,0.35)]"
-            : "inset-x-0 bottom-0 border-t border-hair pb-[env(safe-area-inset-bottom)]")
+            ? "inset-x-2 bottom-2 rounded-2xl pb-[env(safe-area-inset-bottom)] shadow-[0_12px_32px_-16px_rgba(14,27,63,0.35)]"
+            : "inset-x-0 bottom-0 rounded-none pb-[env(safe-area-inset-bottom)]")
         }
       >
         <ul className="grid grid-cols-5">
