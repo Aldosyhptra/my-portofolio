@@ -1,106 +1,121 @@
-import { useState, useEffect } from "react";
-import { navScroll } from "../lib/nav-scroll.js";
-import { HiHome, HiUser, HiAcademicCap, HiBriefcase, HiCode, HiMail } from "react-icons/hi";
+import { useEffect, useState } from "react";
+import { HiHome, HiUser, HiBriefcase, HiCode, HiMail } from "react-icons/hi";
 
+// Anchor section + label mono sesuai desain (docs/T01-navbar.md).
 const LINKS = [
-  { id: "home", label: "beranda", icon: HiHome },
-  { id: "about", label: "tentang", icon: HiUser },
-  { id: "pengalaman", label: "pengalaman", icon: HiBriefcase },
-  { id: "pencapaian", label: "pencapaian", icon: HiAcademicCap },
-  { id: "project", label: "proyek", icon: HiCode },
-  { id: "contact", label: "kontak", icon: HiMail },
+  { id: "about", label: "TENTANG" },
+  { id: "pengalaman", label: "PENGALAMAN" },
+  { id: "pencapaian", label: "PENCAPAIAN" },
+  { id: "project", label: "PROYEK" },
 ];
 
+// Bottom bar mobile: 5 item (pencapaian dilewati agar label tidak mepet di 360 px).
+const MOBILE_LINKS = [
+  { id: "home", label: "Beranda", icon: HiHome },
+  { id: "about", label: "Tentang", icon: HiUser },
+  { id: "pengalaman", label: "Kerja", icon: HiBriefcase },
+  { id: "project", label: "Proyek", icon: HiCode },
+  { id: "contact", label: "Kontak", icon: HiMail },
+];
+
+// Logo pixel: empat kotak 6 px membentuk belah ketupat, kotak bawah kuning.
+function PixelMark() {
+  const kotak = [
+    "left-1.5 top-0 bg-cobalt",
+    "left-0 top-1.5 bg-cobalt",
+    "left-3 top-1.5 bg-cobalt",
+    "left-1.5 top-3 bg-lemon",
+  ];
+  return (
+    <span aria-hidden="true" className="relative block h-[18px] w-[18px]">
+      {kotak.map((c) => (
+        <span key={c} className={`absolute h-1.5 w-1.5 ${c}`} />
+      ))}
+    </span>
+  );
+}
+
 const Navbar = () => {
-  const [hidden, setHidden] = useState(false);
   const [active, setActive] = useState("home");
 
   useEffect(() => {
-    let lastY = window.scrollY;
-    let acc = 0; // akumulasi gerakan vertikal sejak keputusan buka/sembunyi terakhir
+    // Bagian aktif = section terakhir yang melewati area tepat di bawah navbar.
+    const ids = ["home", ...LINKS.map((l) => l.id), "contact"];
     const handleScroll = () => {
-      const y = window.scrollY;
-      acc += y - lastY;
-      lastY = y;
-
-      // Lenis memancarkan gerakan kecil per frame, jadi arah dibaca dari akumulasi,
-      // bukan dari selisih satu event. Ambang 12 px menyerap sisa drift setelah animasi.
-      if (navScroll.active) {
-        // Scroll dari klik navbar: paksa kapsul tampil dan jangan hitung arahnya.
-        acc = 0;
-        setHidden(false);
-      } else if (acc > 12 && y > 80) {
-        setHidden(true);
-        acc = 0;
-      } else if (acc < -12) {
-        setHidden(false);
-        acc = 0;
-      }
-
-      // Bagian aktif = yang terakhir melewati area tepat di bawah navbar
-      let current = LINKS[0].id;
-      for (const { id } of LINKS) {
+      let current = ids[0];
+      for (const id of ids) {
         const el = document.getElementById(id);
         if (el && el.getBoundingClientRect().top <= 120) current = id;
       }
       setActive(current);
     };
+    handleScroll();
     window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
   return (
     <>
-      {/* Desktop: kapsul melayang di tengah atas, tersembunyi saat scroll turun */}
-      <nav
-        aria-label="Navigasi utama"
-        className={
-          "hidden md:flex fixed top-4 left-1/2 z-50 -translate-x-1/2 items-center gap-1 rounded-full border border-white/10 bg-black/50 backdrop-blur-md px-2 py-1.5 shadow-lg transition-all duration-300 " +
-          (hidden ? "opacity-0 -translate-y-[150%]" : "opacity-100 translate-y-0")
-        }
-      >
-        {LINKS.map(({ id, label }) => (
+      {/* Desktop: bar penuh 72 px, latar putih, hairline bawah */}
+      <header className="sticky top-0 z-40 hidden border-b border-hair bg-white/95 backdrop-blur md:block">
+        <nav
+          aria-label="Navigasi utama"
+          className="mx-auto flex h-[72px] max-w-[1440px] items-center gap-10 px-10 xl:px-20"
+        >
           <a
-            key={id}
-            href={`#${id}`}
-            aria-current={active === id ? "page" : undefined}
-            className={
-              "rounded-full px-3.5 py-1.5 text-sm capitalize transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/60 " +
-              (active === id
-                              ? "bg-accent-500/20 text-accent-300"
-                              : "text-gray-300 hover:bg-white/5 hover:text-white")
-            }
+            href="#home"
+            className="flex shrink-0 items-center gap-3 text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cobalt focus-visible:ring-offset-2"
           >
-            {label}
+            <PixelMark />
+            <span className="text-[17px] font-bold tracking-tight">Aldo Syahputra</span>
           </a>
-        ))}
-      </nav>
 
-      {/* Mobile: bottom navbar yang selalu terlihat, mudah dijangkau jari */}
+          <span className="hidden font-mono text-[10px] uppercase tracking-[0.1em] text-muted lg:block">
+            Junior Web Developer
+          </span>
+
+          <div className="ml-auto flex items-center gap-8">
+            {LINKS.map(({ id, label }) => (
+              <a
+                key={id}
+                href={`#${id}`}
+                aria-current={active === id ? "true" : undefined}
+                className={
+                  "font-mono text-[11px] uppercase tracking-[0.08em] transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cobalt focus-visible:ring-offset-2 " +
+                  (active === id ? "text-ink" : "text-muted hover:text-ink")
+                }
+              >
+                + {label}
+              </a>
+            ))}
+          </div>
+
+          <a
+            href="#contact"
+            className="ml-2 inline-flex h-[42px] shrink-0 items-center rounded-full bg-cobalt px-6 text-[12px] font-bold uppercase tracking-[0.06em] text-white transition-colors duration-200 hover:bg-deep focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cobalt focus-visible:ring-offset-2"
+          >
+            Kontak
+          </a>
+        </nav>
+      </header>
+
+      {/* Mobile: bottom bar 5 item */}
       <nav
         aria-label="Navigasi bawah"
-        className="md:hidden fixed bottom-0 left-0 z-50 w-full border-t border-white/10 bg-black/60 backdrop-blur-md pb-[env(safe-area-inset-bottom)]"
+        className="fixed bottom-0 left-0 z-40 w-full border-t border-hair bg-white/95 pb-[env(safe-area-inset-bottom)] backdrop-blur md:hidden"
       >
         <ul className="grid grid-cols-5">
-          {/* Sengaja 5 item tanpa pencapaian: 6 label mepet di layar 360px; bagian pencapaian tetap dilewati saat scroll */}
-          {LINKS.filter(({ id }) => id !== "pencapaian").map(({ id, label, icon: Icon }) => (
+          {MOBILE_LINKS.map(({ id, label, icon: Icon }) => (
             <li key={id}>
               <a
                 href={`#${id}`}
-                aria-current={active === id ? "page" : undefined}
+                aria-current={active === id ? "true" : undefined}
                 className={
-                  "flex flex-col items-center gap-0.5 py-2.5 text-[10px] capitalize transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-white/60 " +
-                  (active === id ? "text-accent-300" : "text-gray-400")
+                  "flex flex-col items-center gap-0.5 py-2.5 text-[10px] transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-cobalt " +
+                  (active === id ? "text-cobalt" : "text-muted")
                 }
               >
-                <Icon
-                  size={20}
-                  aria-hidden="true"
-                  className={
-                    "transition-transform duration-200 " +
-                    (active === id ? "scale-110" : "scale-100")
-                  }
-                />
+                <Icon size={20} aria-hidden="true" />
                 {label}
               </a>
             </li>

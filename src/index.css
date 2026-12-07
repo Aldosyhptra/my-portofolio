@@ -3,8 +3,23 @@
 /* Token desain (restyle arah A) — font self-host via @fontsource + aksen violet.
    font-display dipakai untuk judul; body memakai --font-sans Inter (default TW4). */
 @theme {
-  --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
-  --font-display: "Space Grotesk Variable", var(--font-sans);
+  --font-sans: "Plus Jakarta Sans Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Plus Jakarta Sans Variable", var(--font-sans);
+  /* Label teknis: Cascadia Mono sudah tersedia di Windows; fallback ui-monospace. */
+  --font-mono: "Cascadia Mono", ui-monospace, Consolas, "Courier New", monospace;
+
+  /* Token redesign (blueprint × pixel) — PRD §3 */
+  --color-ink: #0e1b3f;
+  --color-cobalt: #2454fb;
+  --color-lemon: #ffd400;
+  --color-tint: #eff3fe;
+  --color-muted: #5a6480;
+  --color-hair: #e3e7f2;
+  --color-track: #dce3f5;
+  --color-soft: #c9d6ff;
+  --color-deep: #4668f5;
+
+  /* Token lama (tema gelap) — dipensiunkan bertahap saat section-nya dikerjakan */
   --color-accent-300: #c4b5fd;
   --color-accent-400: #a78bfa;
   --color-accent-500: #8b5cf6;
