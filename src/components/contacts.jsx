@@ -139,8 +139,9 @@ export default function Contact() {
           </div>
         )}
 
-        {/* Social Links */}
-        <aside className="md:fixed relative md:top-1/2 md:left-0 md:-translate-y-1/2 md:z-50 p-2 md:p-4 flex flex-col items-center justify-center gap-3 md:gap-0">
+        {/* Social Links — sementara tidak fixed agar tidak menimpa hero;
+            diganti pill sosial di T07 (docs/T07-kontak.md). */}
+        <aside className="relative p-2 md:p-4 flex flex-col items-center justify-center gap-3 md:gap-0">
           <p className="md:rotate-90 md:mb-10 md:ml-1 ml-0 -mb-5 text-gray-500 dark:text-gray-400 cursor-default select-none">
             Media Sosial
           </p>
