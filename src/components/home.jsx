@@ -72,8 +72,8 @@ export default function Home() {
         </div>
 
         {/* ===== Kolom kanan: panel foto dengan corner bracket ===== */}
-        <div className="hero-in-right relative flex min-h-0 flex-col justify-center">
-          <div className="relative min-h-[140px] flex-1 overflow-hidden bg-tint p-3">
+        <div className="hero-in-right relative flex min-h-0 flex-col items-center justify-center">
+          <div className="relative min-h-[140px] w-full flex-1 overflow-hidden bg-tint p-3 md:aspect-[4/5] md:max-h-[520px] md:max-w-[416px] md:flex-none md:self-center">
             {/* Empat bracket sudut */}
             <span aria-hidden="true" className="absolute left-0 top-0 h-[30px] w-[30px] border-l-[3px] border-t-[3px] border-cobalt" />
             <span aria-hidden="true" className="absolute right-0 top-0 h-[30px] w-[30px] border-r-[3px] border-t-[3px] border-cobalt" />
