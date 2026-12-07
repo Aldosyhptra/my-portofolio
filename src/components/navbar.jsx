@@ -37,9 +37,11 @@ function PixelMark() {
 
 const Navbar = () => {
   const [active, setActive] = useState("home");
+  // `floating` = halaman sudah bergeser dari paling atas → navbar jadi pill melayang.
+  const [floating, setFloating] = useState(false);
 
   useEffect(() => {
-    // Bagian aktif = section terakhir yang melewati area tepat di bawah navbar.
+    // Satu listener untuk dua hal: section aktif + status pill.
     const ids = ["home", ...LINKS.map((l) => l.id), "contact"];
     const handleScroll = () => {
       let current = ids[0];
@@ -47,7 +49,8 @@ const Navbar = () => {
         const el = document.getElementById(id);
         if (el && el.getBoundingClientRect().top <= 120) current = id;
       }
-      setActive(current);
+      setActive((prev) => (prev === current ? prev : current));
+      setFloating((prev) => (window.scrollY > 24) === prev ? prev : !prev);
     };
     handleScroll();
     window.addEventListener("scroll", handleScroll, { passive: true });
@@ -57,10 +60,20 @@ const Navbar = () => {
   return (
     <>
       {/* Desktop: bar penuh 72 px, latar putih, hairline bawah */}
-      <header className="sticky top-0 z-40 hidden border-b border-hair bg-white/95 backdrop-blur md:block">
+      <header
+        className={
+          "fixed inset-x-0 top-0 z-40 hidden md:block motion-safe:transition-all motion-safe:duration-300 " +
+          (floating ? "bg-transparent px-4 pt-3" : "border-b border-hair bg-white/95 px-0 pt-0 backdrop-blur")
+        }
+      >
         <nav
           aria-label="Navigasi utama"
-          className="mx-auto flex h-[72px] max-w-[1440px] items-center gap-10 px-10 xl:px-20"
+          className={
+            "mx-auto flex items-center gap-10 motion-safe:transition-all motion-safe:duration-300 " +
+            (floating
+              ? "h-[60px] max-w-[1180px] rounded-full border border-hair bg-white/85 pl-5 pr-2 shadow-[0_12px_32px_-16px_rgba(14,27,63,0.35)] backdrop-blur-xl"
+              : "h-[72px] max-w-[1440px] px-10 xl:px-20")
+          }
         >
           <a
             href="#home"
@@ -102,7 +115,12 @@ const Navbar = () => {
       {/* Mobile: bottom bar 5 item */}
       <nav
         aria-label="Navigasi bawah"
-        className="fixed bottom-0 left-0 z-40 w-full border-t border-hair bg-white/95 pb-[env(safe-area-inset-bottom)] backdrop-blur md:hidden"
+        className={
+          "fixed z-40 bg-white/95 backdrop-blur motion-safe:transition-all motion-safe:duration-300 md:hidden " +
+          (floating
+            ? "inset-x-2 bottom-2 rounded-2xl border border-hair pb-[env(safe-area-inset-bottom)] shadow-[0_12px_32px_-16px_rgba(14,27,63,0.35)]"
+            : "inset-x-0 bottom-0 border-t border-hair pb-[env(safe-area-inset-bottom)]")
+        }
       >
         <ul className="grid grid-cols-5">
           {MOBILE_LINKS.map(({ id, label, icon: Icon }) => (

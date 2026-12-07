@@ -16,7 +16,7 @@ createRoot(document.getElementById('root')).render(
   <StrictMode>
     {/* reducedMotion="user": animasi transform dilewati saat prefers-reduced-motion aktif */}
     <MotionConfig reducedMotion="user">
-      <ReactLenis root options={{ lerp: 0.1, smoothWheel: !reduceMotion }}>
+      <ReactLenis root options={{ lerp: 0.1, smoothWheel: !reduceMotion, anchors: { offset: -88 } }}>
         <App />
       </ReactLenis>
     </MotionConfig>

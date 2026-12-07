@@ -73,7 +73,7 @@ export default function Contact() {
       whileInView="show"
       viewport={viewport}
     >
-      <div className="mx-auto w-full max-w-[1440px] px-6 pb-10 pt-16 md:px-10 lg:pb-12 lg:pt-16 xl:px-20">
+      <div className="mx-auto w-full max-w-[1440px] px-6 pb-24 pt-16 md:px-10 md:pb-10 lg:pb-12 lg:pt-16 xl:px-20">
         <div className="grid gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,580px)] lg:gap-20">
           {/* ===== Kiri: ajakan + sosial + identitas ===== */}
           <motion.div variants={itemIn}>
