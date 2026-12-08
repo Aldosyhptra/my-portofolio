@@ -1,23 +1,24 @@
-// Pengalaman kerja — sesuai AGENTS.md bagian 6. Posisi berjalan ditampilkan lebih dulu.
+// Pengalaman kerja — diselaraskan dengan CV (CodeLens selesai Des 2025, tim 4 orang, React).
+// Urutan: terbaru lebih dulu. Kedua proyek privat, jadi tidak ada tautan repo.
 export const experiences = [
   {
-    role: "Front-End Developer (Freelance)",
+    role: "Front-End Developer",
+    type: "Freelance",
     company: "CodeLens",
-    location: null,
-    period: "November 2024 – sekarang",
-    items: [
-      "Membangun 3 company profile CSC Group: Cendana Social Center, Pustaka Pemda, dan Pusat Sertifikasi Profesi Indonesia, dengan Laravel Blade bersama 3 rekan tim, memegang bagian front-end dan menyerahkan source code final dan akun hosting kepada klien.",
-    ],
+    period: "Nov 2024 — Des 2025",
+    description:
+      "Membangun antarmuka responsif website profil bisnis CSC Group dalam tim freelance 4 orang menggunakan Laravel Blade dan React, berperan menyusun halaman dan komponen tampilan hingga proyek selesai dan source code diserahkan kepada klien.",
+    tags: ["Laravel Blade", "React"],
+    note: null,
   },
   {
-    role: "Web Developer Intern (Front-End)",
+    role: "Web Developer",
+    type: "Magang",
     company: "Sevenpion",
-    location: "Yogyakarta",
-    period: "Juli – Agustus 2025",
-    items: [
-      "Membangun halaman beranda, About, Kursus, Detail Kursus, Software License, dan Layanan dan Product untuk platform training center Neosia TC dengan Laravel Blade.",
-      "Menyusun halaman Festival untuk platform komunitas industri kreatif Pinasthika dengan HTML, CSS, dan Bootstrap.",
-    ],
-    note: "Repo bersifat privat (proyek perusahaan)",
+    period: "Juli — Agustus 2025",
+    description:
+      "Membangun antarmuka responsif Neosia TC (platform training center) dengan Laravel Blade, Tailwind CSS, dan JavaScript, menyusun antarmuka responsif Pinasthika (festival kreatif industri) dengan HTML, CSS, dan Bootstrap.",
+    tags: ["Laravel Blade", "HTML", "CSS", "Tailwind", "Bootstrap"],
+    note: "Proyek perusahaan — repo privat",
   },
 ];
